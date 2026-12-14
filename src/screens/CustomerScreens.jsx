@@ -284,130 +284,130 @@ export function CustomerHomeScreen({
         {/* Swipable Hero Carousel */}
         <div style={{ position: 'relative', height: HERO_HEIGHT, width: '100%', overflow: 'hidden' }}>
 
-        {/* Horizontal Scroll-Snap Hero Cards */}
-        <div
-          ref={carouselRef}
-          onScroll={handleCarouselScroll}
-          style={{
-            display: 'flex',
-            width: '100%',
-            height: '100%',
-            overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
-            scrollbarWidth: 'none',
-          }}
-        >
-          {HERO_SLIDES.map((slide) => (
-            <div
-              key={slide.id}
-              onClick={() => onSelectService(slide.serviceId)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && onSelectService(slide.serviceId)}
-              style={{
-                flex: '0 0 100%',
-                width: '100%',
-                height: '100%',
-                scrollSnapAlign: 'start',
-                position: 'relative',
-                cursor: 'pointer',
-              }}
-            >
-              <img
-                src={slide.image}
-                alt={slide.title}
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-              />
+          {/* Horizontal Scroll-Snap Hero Cards */}
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            style={{
+              display: 'flex',
+              width: '100%',
+              height: '100%',
+              overflowX: 'auto',
+              scrollSnapType: 'x mandatory',
+              scrollbarWidth: 'none',
+            }}
+          >
+            {HERO_SLIDES.map((slide) => (
               <div
+                key={slide.id}
+                onClick={() => onSelectService(slide.serviceId)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && onSelectService(slide.serviceId)}
                 style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(180deg, rgba(14,24,38,0.12) 0%, rgba(14,24,38,0.72) 100%)',
+                  flex: '0 0 100%',
+                  width: '100%',
+                  height: '100%',
+                  scrollSnapAlign: 'start',
+                  position: 'relative',
+                  cursor: 'pointer',
                 }}
-              />
-              {!sheetExpanded && (
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
                 <div
                   style={{
                     position: 'absolute',
-                    left: 18,
-                    right: 18,
-                    bottom: 34,
-                    color: '#FFFFFF',
+                    inset: 0,
+                    background:
+                      'linear-gradient(180deg, rgba(14,24,38,0.12) 0%, rgba(14,24,38,0.72) 100%)',
                   }}
-                >
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      background: 'rgba(232, 119, 34, 0.92)',
-                      color: '#FFFFFF',
-                      fontSize: 10.5,
-                      fontWeight: 700,
-                      padding: '3px 9px',
-                      borderRadius: 999,
-                      marginBottom: 6,
-                    }}
-                  >
-                    {slide.badge}
-                  </span>
-                  <h1 style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.02em' }}>
-                    {slide.title}
-                  </h1>
+                />
+                {!sheetExpanded && (
                   <div
                     style={{
-                      width: 44,
-                      height: 3,
-                      background: 'var(--orange-500)',
-                      borderRadius: 2,
-                      marginTop: 6,
-                      marginBottom: 5,
+                      position: 'absolute',
+                      left: 18,
+                      right: 18,
+                      bottom: 34,
+                      color: '#FFFFFF',
                     }}
-                  />
-                  <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.88)', fontWeight: 500 }}>
-                    {slide.subtitle}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Carousel Pagination Dots */}
-        {!sheetExpanded && (
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 24,
-              right: 18,
-              display: 'flex',
-              gap: 6,
-              zIndex: 10,
-            }}
-          >
-            {HERO_SLIDES.map((s, i) => (
-              <button
-                key={s.id}
-                type="button"
-                aria-label={`Slide ${i + 1}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  scrollToSlide(i);
-                }}
-                style={{
-                  width: activeSlide === i ? 18 : 7,
-                  height: 7,
-                  borderRadius: 999,
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  background: activeSlide === i ? 'var(--orange-500)' : 'rgba(255,255,255,0.55)',
-                  transition: 'width 0.2s ease, background-color 0.2s ease',
-                }}
-              />
+                  >
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        background: 'rgba(232, 119, 34, 0.92)',
+                        color: '#FFFFFF',
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        padding: '3px 9px',
+                        borderRadius: 999,
+                        marginBottom: 6,
+                      }}
+                    >
+                      {slide.badge}
+                    </span>
+                    <h1 style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.02em' }}>
+                      {slide.title}
+                    </h1>
+                    <div
+                      style={{
+                        width: 44,
+                        height: 3,
+                        background: 'var(--orange-500)',
+                        borderRadius: 2,
+                        marginTop: 6,
+                        marginBottom: 5,
+                      }}
+                    />
+                    <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.88)', fontWeight: 500 }}>
+                      {slide.subtitle}
+                    </p>
+                  </div>
+                )}
+              </div>
             ))}
           </div>
-        )}
-      </div>
+
+          {/* Carousel Pagination Dots */}
+          {!sheetExpanded && (
+            <div
+              style={{
+                position: 'absolute',
+                bottom: 24,
+                right: 18,
+                display: 'flex',
+                gap: 6,
+                zIndex: 10,
+              }}
+            >
+              {HERO_SLIDES.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Slide ${i + 1}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    scrollToSlide(i);
+                  }}
+                  style={{
+                    width: activeSlide === i ? 18 : 7,
+                    height: 7,
+                    borderRadius: 999,
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                    background: activeSlide === i ? 'var(--orange-500)' : 'rgba(255,255,255,0.55)',
+                    transition: 'width 0.2s ease, background-color 0.2s ease',
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Draggable / Sliding Services Sheet */}
         <div
@@ -488,6 +488,7 @@ export function CustomerHomeScreen({
               alignItems: 'center',
               gap: 10,
               boxShadow: 'var(--shadow-card)',
+              flexShrink: 0,
             }}
           >
             <Search size={18} color="var(--text-muted)" />
@@ -497,13 +498,15 @@ export function CustomerHomeScreen({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
-                border: 'none',
-                background: 'transparent',
-                color: 'var(--text-primary)',
-                fontSize: 'var(--text-sm)',
-                width: '100%',
-                outline: 'none',
-                fontFamily: 'var(--font-sans)',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border-light)',
+                borderRadius: 'var(--radius-pill)',
+                minHeight: 46,
+                padding: '0 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                boxShadow: 'var(--shadow-card)',
               }}
             />
             {searchQuery && (
@@ -518,36 +521,34 @@ export function CustomerHomeScreen({
             )}
           </div>
 
-          {/* Category Filter Chips (when expanded or searching) */}
-          {(sheetExpanded || searchQuery) && (
-            <div style={{ display: 'flex', gap: 8, overflowX: 'auto', scrollbarWidth: 'none' }}>
-              {Object.keys(SERVICE_CATEGORIES).map((cat) => {
-                const active = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveCategory(cat)}
-                    style={{
-                      minHeight: 34,
-                      padding: '0 12px',
-                      borderRadius: 'var(--radius-pill)',
-                      border: 'none',
-                      fontSize: 'var(--text-xs)',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      whiteSpace: 'nowrap',
-                      background: active ? 'var(--orange-500)' : 'var(--bg-card)',
-                      color: active ? '#FFFFFF' : 'var(--text-secondary)',
-                      boxShadow: 'var(--shadow-card)',
-                    }}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          {/* Category Filter Chips */}
+          <div style={{ display: 'flex', gap: 8, overflowX: 'auto', scrollbarWidth: 'none', flexShrink: 0 }}>
+            {Object.keys(SERVICE_CATEGORIES).map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  style={{
+                    minHeight: 34,
+                    padding: '0 12px',
+                    borderRadius: 'var(--radius-pill)',
+                    border: 'none',
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    background: active ? 'var(--orange-500)' : 'var(--bg-card)',
+                    color: active ? '#FFFFFF' : 'var(--text-secondary)',
+                    boxShadow: 'var(--shadow-card)',
+                  }}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
 
           {/* 3x3 Modern Services Grid */}
           {filteredServices.length === 0 ? (
@@ -558,7 +559,7 @@ export function CustomerHomeScreen({
               onAction={() => onSelectService('custom', searchQuery)}
             />
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10, flexShrink: 0 }}>
               {filteredServices.map((svc) => {
                 const Icon = SERVICE_ICONS[svc.id] || Home;
                 return (
@@ -572,7 +573,7 @@ export function CustomerHomeScreen({
                       flexDirection: 'column',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      gap: 7,
+                      gap: 6,
                       textAlign: 'center',
                     }}
                   >
@@ -592,11 +593,9 @@ export function CustomerHomeScreen({
                     <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.2 }}>
                       {svc.name}
                     </span>
-                    {sheetExpanded && (
-                      <span style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--text-secondary)' }}>
-                        From ${svc.defaultPrice.toLocaleString()}
-                      </span>
-                    )}
+                    <span style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--text-secondary)' }}>
+                      From ${svc.defaultPrice.toLocaleString()}
+                    </span>
                   </Card>
                 );
               })}
@@ -615,6 +614,7 @@ export function CustomerHomeScreen({
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
+              flexShrink: 0,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -644,25 +644,23 @@ export function CustomerHomeScreen({
             <ChevronRight size={18} color="var(--text-muted)" />
           </Card>
 
-          {/* Trust Highlights (when expanded) */}
-          {sheetExpanded && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Card subtle padding={12} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Award size={18} color="var(--orange-500)" />
-                <div>
-                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700 }}>34+ Years</div>
-                  <div style={{ fontSize: 10.5, color: 'var(--text-secondary)' }}>Family Owned</div>
-                </div>
-              </Card>
-              <Card subtle padding={12} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <ShieldCheck size={18} color="var(--success-700)" />
-                <div>
-                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700 }}>BBB A+ Rated</div>
-                  <div style={{ fontSize: 10.5, color: 'var(--text-secondary)' }}>Quad Cities</div>
-                </div>
-              </Card>
-            </div>
-          )}
+          {/* Trust Highlights */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, flexShrink: 0 }}>
+            <Card subtle padding={12} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Award size={18} color="var(--orange-500)" />
+              <div>
+                <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700 }}>34+ Years</div>
+                <div style={{ fontSize: 10.5, color: 'var(--text-secondary)' }}>Family Owned</div>
+              </div>
+            </Card>
+            <Card subtle padding={12} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <ShieldCheck size={18} color="var(--success-700)" />
+              <div>
+                <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700 }}>BBB A+ Rated</div>
+                <div style={{ fontSize: 10.5, color: 'var(--text-secondary)' }}>Quad Cities</div>
+              </div>
+            </Card>
+          </div>
 
           {/* Your Recent Project Card */}
           {recentProject && (
@@ -670,12 +668,19 @@ export function CustomerHomeScreen({
               onClick={() => onOpenProject(recentProject)}
               padding={10}
               radius="16px"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+                flexShrink: 0,
+              }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                 <img
                   src={recentProject.heroImage}
                   alt={recentProject.title}
+                  draggable={false}
                   style={{ width: 64, height: 46, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }}
                 />
                 <div style={{ minWidth: 0 }}>
@@ -702,7 +707,7 @@ export function CustomerHomeScreen({
           <Button
             variant="primary"
             onClick={onRequestEstimate}
-            style={{ borderRadius: 999 }}
+            style={{ borderRadius: 999, flexShrink: 0 }}
           >
             Request an Estimate
             <ArrowRight size={17} />
