@@ -1,9 +1,9 @@
 import React from 'react';
 
 export function BrandLogo({ compact = false, horizontal = false, large = false }) {
-  const imgHeight = horizontal ? 26 : large ? 78 : compact ? 28 : 46;
-  const titleSize = horizontal ? 13 : large ? 21 : compact ? 11 : 17;
-  const subSize = horizontal ? 8.5 : large ? 11.5 : compact ? 7.5 : 10;
+  const imgHeight = horizontal ? 26 : large ? 70 : compact ? 28 : 46;
+  const titleSize = horizontal ? 13 : large ? 19 : compact ? 11 : 17;
+  const subSize = horizontal ? 8.5 : large ? 10.5 : compact ? 7.5 : 10;
 
   return (
     <div
