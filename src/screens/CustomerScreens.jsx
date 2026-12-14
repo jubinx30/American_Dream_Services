@@ -114,43 +114,41 @@ export function CustomerHomeScreen({
   onOpenProject,
   onOpenNotifications,
 }) {
+  const HERO_HEIGHT = 220;
+  const COLLAPSED_TOP = 202;
+
   const unreadCount = notifications.filter((n) => !n.read).length;
   const [activeSlide, setActiveSlide] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
-  const [sheetExpanded, setSheetExpanded] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
+  const [sheetTop, setSheetTop] = useState(COLLAPSED_TOP);
+  const [isDragging, setIsDragging] = useState(false);
 
   const carouselRef = useRef(null);
   const sheetScrollRef = useRef(null);
   const dragStartY = useRef(null);
+  const dragStartTop = useRef(COLLAPSED_TOP);
   const dragStartedAtTop = useRef(true);
-  const dragOffsetRef = useRef(0);
 
-  const HERO_HEIGHT = 220;
-  const COLLAPSED_TOP = 202;
+  const sheetExpanded = sheetTop <= 60;
 
   const startDrag = (clientY, target) => {
     const tag = target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     dragStartY.current = clientY;
+    dragStartTop.current = sheetTop;
     dragStartedAtTop.current = (sheetScrollRef.current?.scrollTop || 0) <= 2;
-    dragOffsetRef.current = 0;
+    setIsDragging(true);
   };
 
   const moveDrag = (clientY) => {
     if (dragStartY.current === null) return false;
     const delta = clientY - dragStartY.current;
-    if (!sheetExpanded && delta < 0) {
-      const next = Math.max(-COLLAPSED_TOP, delta);
-      dragOffsetRef.current = next;
-      setDragOffset(next);
-      return true;
-    }
-    if (sheetExpanded && delta > 0 && dragStartedAtTop.current) {
-      const next = Math.min(COLLAPSED_TOP, delta);
-      dragOffsetRef.current = next;
-      setDragOffset(next);
+    const atTopOfScroll = (sheetScrollRef.current?.scrollTop || 0) <= 2;
+
+    if (dragStartTop.current > 0 || (delta > 0 && dragStartedAtTop.current && atTopOfScroll)) {
+      const nextTop = Math.max(0, Math.min(COLLAPSED_TOP, dragStartTop.current + delta));
+      setSheetTop(nextTop);
       return true;
     }
     return false;
@@ -158,12 +156,13 @@ export function CustomerHomeScreen({
 
   const endDrag = () => {
     if (dragStartY.current === null) return;
-    const finalOffset = dragOffsetRef.current;
-    if (finalOffset < -30) setSheetExpanded(true);
-    else if (finalOffset > 30) setSheetExpanded(false);
     dragStartY.current = null;
-    dragOffsetRef.current = 0;
-    setDragOffset(0);
+    setIsDragging(false);
+    setSheetTop((prev) => {
+      if (prev < 16) return 0;
+      if (prev > COLLAPSED_TOP - 16) return COLLAPSED_TOP;
+      return prev;
+    });
   };
 
   useEffect(() => {
@@ -178,10 +177,11 @@ export function CustomerHomeScreen({
   });
 
   const handleWheel = (e) => {
-    if (!sheetExpanded && e.deltaY > 10) {
-      setSheetExpanded(true);
-    } else if (sheetExpanded && e.deltaY < -10 && (sheetScrollRef.current?.scrollTop || 0) <= 2) {
-      setSheetExpanded(false);
+    const scrollTop = sheetScrollRef.current?.scrollTop || 0;
+    if (e.deltaY > 0 && sheetTop > 0) {
+      setSheetTop((prev) => Math.max(0, prev - e.deltaY * 0.65));
+    } else if (e.deltaY < 0 && scrollTop <= 2 && sheetTop < COLLAPSED_TOP) {
+      setSheetTop((prev) => Math.min(COLLAPSED_TOP, prev - e.deltaY * 0.65));
     }
   };
 
@@ -199,10 +199,7 @@ export function CustomerHomeScreen({
     setActiveSlide(idx);
   };
 
-  const currentSheetTop = Math.max(
-    0,
-    Math.min(COLLAPSED_TOP, (sheetExpanded ? 0 : COLLAPSED_TOP) + dragOffset)
-  );
+  const currentSheetTop = sheetTop;
 
   const filteredServices = services.filter((svc) => {
     const matchesSearch =
@@ -412,22 +409,22 @@ export function CustomerHomeScreen({
             bottom: 0,
             top: currentSheetTop,
             background: 'var(--bg-app)',
-            borderTopLeftRadius: sheetExpanded && dragOffset === 0 ? 0 : 24,
-            borderTopRightRadius: sheetExpanded && dragOffset === 0 ? 0 : 24,
+            borderTopLeftRadius: sheetTop <= 6 ? 0 : 24,
+            borderTopRightRadius: sheetTop <= 6 ? 0 : 24,
             boxShadow: '0 -6px 24px rgba(20, 34, 54, 0.14)',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
             zIndex: 15,
-            transition: dragOffset === 0 ? 'top 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease' : 'none',
+            transition: isDragging ? 'none' : 'top 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.25s ease',
           }}
         >
           {/* Drag Handle Bar */}
           <div
-            onClick={() => setSheetExpanded((e) => !e)}
+            onClick={() => setSheetTop((t) => (t <= 60 ? COLLAPSED_TOP : 0))}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && setSheetExpanded((s) => !s)}
+            onKeyDown={(e) => e.key === 'Enter' && setSheetTop((t) => (t <= 60 ? COLLAPSED_TOP : 0))}
             aria-label={sheetExpanded ? 'Collapse services sheet' : 'Expand services sheet'}
             style={{
               padding: '10px 16px 6px',
@@ -460,7 +457,7 @@ export function CustomerHomeScreen({
               display: 'flex',
               flexDirection: 'column',
               gap: 12,
-              overflowY: sheetExpanded ? 'auto' : 'hidden',
+              overflowY: sheetTop <= 2 ? 'auto' : 'hidden',
             }}
           >
           {/* Search Services Pill */}
