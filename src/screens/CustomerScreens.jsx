@@ -221,6 +221,7 @@ export function CustomerHomeScreen({
   };
 
   const currentSheetTop = sheetTop;
+  const swipeProgress = Math.max(0, Math.min(1, (COLLAPSED_TOP - currentSheetTop) / COLLAPSED_TOP));
 
   const filteredServices = services.filter((svc) => {
     const matchesSearch =
@@ -372,6 +373,18 @@ export function CustomerHomeScreen({
             ))}
           </div>
 
+          {/* Dynamic Depth Shadow Scrim cast onto Hero as sheet swipes up */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              pointerEvents: 'none',
+              zIndex: 8,
+              background: `linear-gradient(180deg, rgba(14, 24, 38, ${(swipeProgress * 0.25).toFixed(2)}) 0%, rgba(14, 24, 38, ${(swipeProgress * 0.55).toFixed(2)}) 100%)`,
+              transition: isDragging ? 'none' : 'background 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
+
           {/* Carousel Pagination Dots */}
           {!sheetExpanded && (
             <div
@@ -426,7 +439,7 @@ export function CustomerHomeScreen({
             background: 'var(--bg-app)',
             borderTopLeftRadius: sheetTop <= 6 ? 0 : 24,
             borderTopRightRadius: sheetTop <= 6 ? 0 : 24,
-            boxShadow: '0 -6px 24px rgba(20, 34, 54, 0.14)',
+            boxShadow: `0 -${Math.round(8 + swipeProgress * 24)}px ${Math.round(22 + swipeProgress * 26)}px rgba(14, 24, 38, ${(0.12 + swipeProgress * 0.32).toFixed(2)})`,
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
