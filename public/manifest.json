@@ -1,0 +1,17 @@
+{
+  "name": "American Dream Services",
+  "short_name": "American Dream",
+  "description": "Concrete & Construction Experts in the Quad Cities — Request estimates, track projects, and manage field crews.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#182940",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
