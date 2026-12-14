@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Bell,
   Home,
@@ -125,6 +125,65 @@ export function CustomerHomeScreen({
   const sheetScrollRef = useRef(null);
   const dragStartY = useRef(null);
   const dragStartedAtTop = useRef(true);
+  const dragOffsetRef = useRef(0);
+
+  const HERO_HEIGHT = 220;
+  const COLLAPSED_TOP = 202;
+
+  const startDrag = (clientY, target) => {
+    const tag = target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    dragStartY.current = clientY;
+    dragStartedAtTop.current = (sheetScrollRef.current?.scrollTop || 0) <= 2;
+    dragOffsetRef.current = 0;
+  };
+
+  const moveDrag = (clientY) => {
+    if (dragStartY.current === null) return false;
+    const delta = clientY - dragStartY.current;
+    if (!sheetExpanded && delta < 0) {
+      const next = Math.max(-COLLAPSED_TOP, delta);
+      dragOffsetRef.current = next;
+      setDragOffset(next);
+      return true;
+    }
+    if (sheetExpanded && delta > 0 && dragStartedAtTop.current) {
+      const next = Math.min(COLLAPSED_TOP, delta);
+      dragOffsetRef.current = next;
+      setDragOffset(next);
+      return true;
+    }
+    return false;
+  };
+
+  const endDrag = () => {
+    if (dragStartY.current === null) return;
+    const finalOffset = dragOffsetRef.current;
+    if (finalOffset < -30) setSheetExpanded(true);
+    else if (finalOffset > 30) setSheetExpanded(false);
+    dragStartY.current = null;
+    dragOffsetRef.current = 0;
+    setDragOffset(0);
+  };
+
+  useEffect(() => {
+    const onMouseMove = (e) => moveDrag(e.clientY);
+    const onMouseUp = () => endDrag();
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+  });
+
+  const handleWheel = (e) => {
+    if (!sheetExpanded && e.deltaY > 10) {
+      setSheetExpanded(true);
+    } else if (sheetExpanded && e.deltaY < -10 && (sheetScrollRef.current?.scrollTop || 0) <= 2) {
+      setSheetExpanded(false);
+    }
+  };
 
   const handleCarouselScroll = () => {
     const el = carouselRef.current;
@@ -140,31 +199,10 @@ export function CustomerHomeScreen({
     setActiveSlide(idx);
   };
 
-  const handlePointerDown = (e) => {
-    const tag = e.target?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    dragStartY.current = e.clientY;
-    dragStartedAtTop.current = (sheetScrollRef.current?.scrollTop || 0) <= 2;
-  };
-
-  const handlePointerMove = (e) => {
-    if (dragStartY.current === null) return;
-    const delta = e.clientY - dragStartY.current;
-
-    if (!sheetExpanded && delta < 0) {
-      setDragOffset(Math.max(-180, delta));
-    } else if (sheetExpanded && delta > 0 && dragStartedAtTop.current) {
-      setDragOffset(Math.min(180, delta));
-    }
-  };
-
-  const handlePointerUp = () => {
-    if (dragStartY.current === null) return;
-    if (dragOffset < -30) setSheetExpanded(true);
-    else if (dragOffset > 30) setSheetExpanded(false);
-    dragStartY.current = null;
-    setDragOffset(0);
-  };
+  const currentSheetTop = Math.max(
+    0,
+    Math.min(COLLAPSED_TOP, (sheetExpanded ? 0 : COLLAPSED_TOP) + dragOffset)
+  );
 
   const filteredServices = services.filter((svc) => {
     const matchesSearch =
@@ -226,8 +264,10 @@ export function CustomerHomeScreen({
         </button>
       </div>
 
-      {/* Swipable Hero Carousel */}
-      <div style={{ position: 'relative', height: sheetExpanded ? 18 : 220, flexShrink: 0, overflow: 'hidden', transition: 'height 0.28s cubic-bezier(0.22, 1, 0.36, 1)' }}>
+      {/* Main Content Area below Top Bar (Hero + Overlapping Sliding Sheet) */}
+      <div style={{ position: 'relative', flex: 1, overflow: 'hidden' }}>
+        {/* Swipable Hero Carousel */}
+        <div style={{ position: 'relative', height: HERO_HEIGHT, width: '100%', overflow: 'hidden' }}>
 
         {/* Horizontal Scroll-Snap Hero Cards */}
         <div
@@ -354,63 +394,75 @@ export function CustomerHomeScreen({
         )}
       </div>
 
-      {/* Draggable / Sliding Services Sheet */}
-      <div
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        style={{
-          flex: 1,
-          marginTop: -18,
-          background: 'var(--bg-app)',
-          borderTopLeftRadius: 24,
-          borderTopRightRadius: 24,
-          boxShadow: '0 -6px 24px rgba(20, 34, 54, 0.14)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          zIndex: 15,
-          touchAction: sheetExpanded ? 'pan-y' : 'none',
-          transform: `translateY(${dragOffset * 0.35}px)`,
-          transition: dragOffset === 0 ? 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-        }}
-      >
-        {/* Drag Handle Bar */}
+        {/* Draggable / Sliding Services Sheet */}
         <div
-          onClick={() => setSheetExpanded((e) => !e)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && setSheetExpanded((s) => !s)}
-          aria-label={sheetExpanded ? 'Collapse services sheet' : 'Expand services sheet'}
+          onMouseDown={(e) => startDrag(e.clientY, e.target)}
+          onTouchStart={(e) => startDrag(e.touches[0].clientY, e.target)}
+          onTouchMove={(e) => {
+            if (moveDrag(e.touches[0].clientY)) {
+              e.preventDefault();
+            }
+          }}
+          onTouchEnd={endDrag}
+          onWheel={handleWheel}
           style={{
-            padding: '10px 16px 6px',
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            top: currentSheetTop,
+            background: 'var(--bg-app)',
+            borderTopLeftRadius: sheetExpanded && dragOffset === 0 ? 0 : 24,
+            borderTopRightRadius: sheetExpanded && dragOffset === 0 ? 0 : 24,
+            boxShadow: '0 -6px 24px rgba(20, 34, 54, 0.14)',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'center',
-            gap: 4,
-            cursor: 'grab',
-            flexShrink: 0,
+            overflow: 'hidden',
+            zIndex: 15,
+            transition: dragOffset === 0 ? 'top 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease' : 'none',
           }}
         >
+          {/* Drag Handle Bar */}
           <div
+            onClick={() => setSheetExpanded((e) => !e)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && setSheetExpanded((s) => !s)}
+            aria-label={sheetExpanded ? 'Collapse services sheet' : 'Expand services sheet'}
             style={{
-              width: 40,
-              height: 4,
-              borderRadius: 999,
-              background: 'var(--border-strong)',
+              padding: '10px 16px 6px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 4,
+              cursor: 'grab',
+              flexShrink: 0,
             }}
-          />
-          <span style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--text-muted)' }}>
-            {sheetExpanded ? 'Swipe down to show hero' : 'Swipe up for pricing & details'}
-          </span>
-        </div>
+          >
+            <div
+              style={{
+                width: 40,
+                height: 4,
+                borderRadius: 999,
+                background: 'var(--border-strong)',
+              }}
+            />
+            <span style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--text-muted)' }}>
+              {sheetExpanded ? 'Swipe down to show hero' : 'Swipe up for pricing & details'}
+            </span>
+          </div>
 
-        <div
-          ref={sheetScrollRef}
-          className="screen-scroll"
-          style={{ padding: '6px 16px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}
-        >
+          <div
+            ref={sheetScrollRef}
+            className="screen-scroll"
+            style={{
+              padding: '6px 16px 20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+              overflowY: sheetExpanded ? 'auto' : 'hidden',
+            }}
+          >
           {/* Search Services Pill */}
           <div
             style={{
@@ -642,6 +694,7 @@ export function CustomerHomeScreen({
             Request an Estimate
             <ArrowRight size={17} />
           </Button>
+          </div>
         </div>
       </div>
     </div>
