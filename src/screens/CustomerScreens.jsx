@@ -125,10 +125,16 @@ export function CustomerHomeScreen({
   const [isDragging, setIsDragging] = useState(false);
 
   const carouselRef = useRef(null);
+  const sheetRef = useRef(null);
   const sheetScrollRef = useRef(null);
   const dragStartY = useRef(null);
   const dragStartTop = useRef(COLLAPSED_TOP);
   const dragStartedAtTop = useRef(true);
+  const sheetTopRef = useRef(COLLAPSED_TOP);
+
+  useEffect(() => {
+    sheetTopRef.current = sheetTop;
+  }, [sheetTop]);
 
   const sheetExpanded = sheetTop <= 60;
 
@@ -136,7 +142,7 @@ export function CustomerHomeScreen({
     const tag = target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     dragStartY.current = clientY;
-    dragStartTop.current = sheetTop;
+    dragStartTop.current = sheetTopRef.current;
     dragStartedAtTop.current = (sheetScrollRef.current?.scrollTop || 0) <= 2;
     setIsDragging(true);
   };
@@ -173,6 +179,21 @@ export function CustomerHomeScreen({
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
+    };
+  });
+
+  useEffect(() => {
+    const el = sheetRef.current;
+    if (!el) return;
+    const onTouchMove = (e) => {
+      if (e.touches.length !== 1) return;
+      if (moveDrag(e.touches[0].clientY)) {
+        e.preventDefault();
+      }
+    };
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => {
+      el.removeEventListener('touchmove', onTouchMove);
     };
   });
 
@@ -393,14 +414,11 @@ export function CustomerHomeScreen({
 
         {/* Draggable / Sliding Services Sheet */}
         <div
+          ref={sheetRef}
           onMouseDown={(e) => startDrag(e.clientY, e.target)}
           onTouchStart={(e) => startDrag(e.touches[0].clientY, e.target)}
-          onTouchMove={(e) => {
-            if (moveDrag(e.touches[0].clientY)) {
-              e.preventDefault();
-            }
-          }}
           onTouchEnd={endDrag}
+          onTouchCancel={endDrag}
           onWheel={handleWheel}
           style={{
             position: 'absolute',
@@ -416,6 +434,7 @@ export function CustomerHomeScreen({
             flexDirection: 'column',
             overflow: 'hidden',
             zIndex: 15,
+            touchAction: sheetTop <= 2 ? 'pan-y' : 'none',
             transition: isDragging ? 'none' : 'top 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.25s ease',
           }}
         >

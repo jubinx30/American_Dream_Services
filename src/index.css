@@ -111,6 +111,8 @@ body {
   background-color: var(--bg-outer);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  overscroll-behavior-y: contain;
 }
 
 #root {
