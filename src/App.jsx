@@ -776,14 +776,10 @@ export function App() {
   };
 
   const showBottomNav = Boolean(currentUser) && !subScreen;
-  const isFullBleedHero = Boolean(currentUser) && !subScreen && tab === 'home';
 
   return (
     <div className="mobile-shell" data-theme={darkMode ? 'dark' : 'light'}>
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
-      {!isFullBleedHero && (
-        <div className="status-bar" style={{ background: !currentUser ? 'var(--bg-subtle)' : 'var(--bg-card)' }} />
-      )}
 
       {toast && (
         <div

@@ -247,9 +247,6 @@ export function CustomerHomeScreen({
       <div
         className="app-header"
         style={{
-          minHeight: 48,
-          paddingTop: 4,
-          paddingBottom: 4,
           zIndex: 20,
         }}
       >
@@ -1324,12 +1321,11 @@ export function EstimateDetailsScreen({
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-app)' }}>
-      <div className="app-header">
+      <div className="app-header" style={{ justifyContent: 'flex-start', gap: 4 }}>
         <button type="button" className="header-icon-btn" onClick={onBack} aria-label="Back">
           <ChevronLeft size={22} />
         </button>
         <span className="header-title">Project #{project.id}</span>
-        <div style={{ width: 48 }} />
       </div>
 
       <div className="screen-scroll">

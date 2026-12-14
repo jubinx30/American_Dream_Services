@@ -111,8 +111,6 @@ body {
   background-color: var(--bg-outer);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
-  overscroll-behavior: none;
-  overscroll-behavior-y: contain;
 }
 
 #root {
@@ -192,8 +190,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 4px var(--space-2);
+  height: 56px;
+  min-height: 56px;
+  padding: 0 var(--space-2);
   background: var(--bg-card);
   border-bottom: 1px solid var(--border-light);
   flex-shrink: 0;

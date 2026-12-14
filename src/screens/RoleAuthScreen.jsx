@@ -249,36 +249,19 @@ export function RoleAuthScreen({ users = [], onSignIn, onCustomerSignUp, onToast
 
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-card)' }}>
-      {/* Top Hero */}
+      {/* Top Centered Enlarged Brand Logo */}
       <div
         style={{
-          position: 'relative',
-          height: 215,
-          background: 'var(--bg-subtle)',
+          height: 196,
+          background: 'linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg-card) 100%)',
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          overflow: 'hidden',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '16px 24px 8px',
           flexShrink: 0,
         }}
       >
-        <div style={{ paddingTop: 14, zIndex: 2 }}>
-          <BrandLogo compact />
-        </div>
-        <div style={{ position: 'relative', height: 140, width: '100%', overflow: 'hidden' }}>
-          <img
-            src="/images/driveway-hero.jpg"
-            alt="American Dream Services concrete driveway"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(180deg, var(--bg-subtle) 0%, transparent 40%)',
-            }}
-          />
-        </div>
+        <BrandLogo large />
       </div>
 
       <div
@@ -287,8 +270,7 @@ export function RoleAuthScreen({ users = [], onSignIn, onCustomerSignUp, onToast
           padding: '18px 24px 20px',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          gap: 16,
+          gap: 10,
         }}
       >
         <div>
@@ -430,28 +412,28 @@ export function RoleAuthScreen({ users = [], onSignIn, onCustomerSignUp, onToast
               {authMode === 'signin' ? 'Sign In' : 'Create Customer Account'}
             </Button>
           </form>
-        </div>
 
-        {/* Small Staff Login Link */}
-        <div style={{ textAlign: 'center', paddingTop: 4 }}>
-          <button
-            type="button"
-            onClick={() => setView('staff')}
-            style={{
-              minHeight: 40,
-              padding: '0 12px',
-              background: 'none',
-              border: 'none',
-              color: 'var(--text-secondary)',
-              fontSize: 'var(--text-xs)',
-              fontWeight: 600,
-              cursor: 'pointer',
-              textDecoration: 'underline',
-              fontFamily: 'var(--font-sans)',
-            }}
-          >
-            Staff login
-          </button>
+          {/* Sign in as staff link right below Sign In button */}
+          <div style={{ textAlign: 'center', marginTop: 8 }}>
+            <button
+              type="button"
+              onClick={() => setView('staff')}
+              style={{
+                minHeight: 40,
+                padding: '0 12px',
+                background: 'none',
+                border: 'none',
+                color: 'var(--text-secondary)',
+                fontSize: 'var(--text-sm)',
+                fontWeight: 600,
+                cursor: 'pointer',
+                textDecoration: 'underline',
+                fontFamily: 'var(--font-sans)',
+              }}
+            >
+              Sign in as staff
+            </button>
+          </div>
         </div>
       </div>
     </div>
