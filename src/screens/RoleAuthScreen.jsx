@@ -10,7 +10,7 @@ import {
   Shield,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
-import { Button, Card, StatusBadge } from '../components/ui';
+import { Button, Card } from '../components/ui';
 import { DEMO_MODE, INITIAL_USERS } from '../data/mockData';
 
 export function RoleAuthScreen({ users = [], onSignIn, onCustomerSignUp, onToast }) {
@@ -257,8 +257,9 @@ export function RoleAuthScreen({ users = [], onSignIn, onCustomerSignUp, onToast
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '16px 24px 8px',
+          padding: '50px 24px 8px',
           flexShrink: 0,
+          
         }}
       >
         <BrandLogo large />
@@ -274,12 +275,9 @@ export function RoleAuthScreen({ users = [], onSignIn, onCustomerSignUp, onToast
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <h1 style={{ fontSize: 'var(--text-xl)', fontWeight: 700 }}>
-              {authMode === 'signin' ? 'Customer Sign In' : 'Create Account'}
-            </h1>
-            {DEMO_MODE && <StatusBadge tone="warning">Demo</StatusBadge>}
-          </div>
+          <h1 style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center',  marginTop: 20 ,marginBottom: 20 }}>
+            {authMode === 'signin' ? 'Customer Sign In' : 'Create Account'}
+          </h1>
 
           <div
             style={{
