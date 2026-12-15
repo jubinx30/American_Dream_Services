@@ -511,15 +511,14 @@ export function CustomerHomeScreen({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-light)',
-                borderRadius: 'var(--radius-pill)',
-                minHeight: 46,
-                padding: '0 14px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                boxShadow: 'var(--shadow-card)',
+                border: 'none',
+                background: 'transparent',
+                color: 'var(--text-primary)',
+                fontSize: 'var(--text-sm)',
+                flex: 1,
+                minWidth: 0,
+                outline: 'none',
+                fontFamily: 'var(--font-sans)',
               }}
             />
             {searchQuery && (
