@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Phone, MapPin, Award, ShieldCheck, LogOut, ExternalLink, Moon, Sun, Receipt } from 'lucide-react';
+import { Send, Phone, MapPin, Award, ShieldCheck, LogOut, ExternalLink, Moon, Sun, Receipt, ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
 import { COMPANY_INFO } from '../data/mockData';
 import { BrandLogo } from '../components/BrandLogo';
 import { Button, Card, StatusBadge, EmptyState } from '../components/ui';
@@ -11,6 +11,7 @@ export function MessagesScreen({
   messages,
   currentUserId,
   onSendMessage,
+  onBack,
 }) {
   const [draft, setDraft] = useState('');
   const activeProject = projects.find((p) => p.id === selectedProjectId) || projects[0];
@@ -26,13 +27,20 @@ export function MessagesScreen({
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-app)' }}>
       <div className="app-header">
-        <div>
-          <div className="header-title">Messages</div>
-          {activeProject && (
-            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              #{activeProject.id} • {activeProject.title}
-            </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          {onBack && (
+            <button type="button" className="header-icon-btn" onClick={onBack} aria-label="Back">
+              <ChevronLeft size={22} />
+            </button>
           )}
+          <div>
+            <div className="header-title">Inquiries &amp; Messages</div>
+            {activeProject && (
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                #{activeProject.id} • {activeProject.title}
+              </div>
+            )}
+          </div>
         </div>
         <a
           href="tel:5635051833"
@@ -195,7 +203,15 @@ export function MessagesScreen({
   );
 }
 
-export function AccountScreen({ user, payments = [], darkMode, onToggleDarkMode, onSignOut }) {
+export function AccountScreen({
+  user,
+  payments = [],
+  messageCount = 0,
+  onOpenMessages,
+  darkMode,
+  onToggleDarkMode,
+  onSignOut,
+}) {
   return (
     <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-app)' }}>
       <div className="app-header">
@@ -230,6 +246,29 @@ export function AccountScreen({ user, payments = [], darkMode, onToggleDarkMode,
             </StatusBadge>
           </div>
         </Card>
+
+        {/* Inquiries & Messages Row */}
+        {onOpenMessages && (
+          <Card
+            onClick={onOpenMessages}
+            padding="12px 16px"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <MessageSquare size={20} color="var(--orange-500)" />
+              <div>
+                <div style={{ fontSize: 'var(--text-base)', fontWeight: 600 }}>Inquiries &amp; Messages</div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                  Chat with Bryan Deaver &amp; your crew
+                </div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              {messageCount > 0 && <StatusBadge tone="warning">{messageCount}</StatusBadge>}
+              <ChevronRight size={18} color="var(--text-muted)" />
+            </div>
+          </Card>
+        )}
 
         <Card
           onClick={onToggleDarkMode}

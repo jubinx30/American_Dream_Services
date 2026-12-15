@@ -19,6 +19,7 @@ import {
   FileEdit,
 } from 'lucide-react';
 import { QuadCitiesMap } from '../components/QuadCitiesMap';
+import { DRIVER_LOADS } from '../data/mockData';
 import { getRelativeDayLabel, formatISODate } from '../utils/dates';
 import {
   Button,
@@ -1085,6 +1086,91 @@ export function CrewsScreen({ crews, projects }) {
                   #{currentProject.id} • {currentProject.shortAddress}
                 </div>
               )}
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function CrewQuotesScreen({ projects, estimates, onOpenJob }) {
+  return (
+    <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-app)' }}>
+      <div className="app-header">
+        <span className="header-title">Customer Quotes</span>
+        <StatusBadge tone="warning">{estimates.length} Quotes</StatusBadge>
+      </div>
+
+      <div className="screen-scroll" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {projects.map((proj) => {
+          const est = estimates.find((e) => e.id === proj.estimateId);
+          return (
+            <Card
+              key={proj.id}
+              onClick={() => onOpenJob(proj)}
+              padding={14}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                  <span style={{ fontSize: 'var(--text-sm)', fontWeight: 700 }}>#{proj.id}</span>
+                  <StatusBadge status={est?.status || 'Estimate Ready'}>
+                    {est?.status || 'Estimate Ready'}
+                  </StatusBadge>
+                </div>
+                <div style={{ fontSize: 'var(--text-base)', fontWeight: 700 }}>{proj.title}</div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 2 }}>
+                  {proj.shortAddress} • ${(est?.amount || 0).toLocaleString()}
+                </div>
+              </div>
+              <ChevronRight size={18} color="var(--text-muted)" />
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function DriverLoadsScreen({ projects, onOpenJob }) {
+  return (
+    <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-app)' }}>
+      <div className="app-header">
+        <span className="header-title">Loads &amp; Materials</span>
+        <StatusBadge tone="info">{DRIVER_LOADS.length} Manifests</StatusBadge>
+      </div>
+
+      <div className="screen-scroll" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {DRIVER_LOADS.map((load) => {
+          const proj = projects.find((p) => p.id === load.projectId);
+          return (
+            <Card
+              key={load.id}
+              onClick={() => proj && onOpenJob(proj)}
+              padding={16}
+              style={{ display: 'flex', flexDirection: 'column', gap: 6 }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: 'var(--text-base)', fontWeight: 700 }}>
+                  Job #{load.projectId} • {load.quantity}
+                </span>
+                <StatusBadge
+                  tone={
+                    load.status === 'Loaded'
+                      ? 'success'
+                      : load.status === 'Staged'
+                      ? 'info'
+                      : 'neutral'
+                  }
+                >
+                  {load.status}
+                </StatusBadge>
+              </div>
+              <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>{load.material}</div>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                {load.truck} {proj ? `• ${proj.shortAddress}` : ''}
+              </div>
             </Card>
           );
         })}

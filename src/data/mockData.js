@@ -433,6 +433,75 @@ export const INITIAL_MESSAGES = [
   },
 ];
 
+export const GALLERY_ITEMS = [
+  {
+    id: 'gal-1',
+    serviceId: 'driveway',
+    category: 'Driveway',
+    title: 'Brushed Concrete Driveway',
+    location: 'Bettendorf, IA',
+    priceRange: '$4,200 – $5,400',
+    beforeImage: '/images/driveway-before.jpg',
+    afterImage: '/images/driveway-hero.jpg',
+    rating: 5,
+    review: 'Bryan and his crew tore out our cracked slab and poured a clean new driveway in two days.',
+    reviewer: 'Carla H.',
+  },
+  {
+    id: 'gal-2',
+    serviceId: 'patio',
+    category: 'Patio',
+    title: 'Ashlar-Slate Stamped Patio',
+    location: 'Davenport, IA',
+    priceRange: '$3,200 – $4,500',
+    beforeImage: '/images/driveway-before.jpg',
+    afterImage: '/images/patio-hero.jpg',
+    rating: 5,
+    review: 'The stamped finish and sealer look incredible under our pergola. Highly recommend!',
+    reviewer: 'Marcus & Elena O.',
+  },
+  {
+    id: 'gal-3',
+    serviceId: 'concrete-repair',
+    category: 'Concrete Repair',
+    title: 'Sidewalk & Step Resurfacing',
+    location: 'Moline, IL',
+    priceRange: '$950 – $1,600',
+    beforeImage: '/images/driveway-before.jpg',
+    afterImage: '/images/driveway-hero.jpg',
+    rating: 5,
+    review: 'Fast, clean repair on our front steps and walkway before winter.',
+    reviewer: 'Daniel K.',
+  },
+];
+
+export const DRIVER_LOADS = [
+  {
+    id: 'load-1',
+    projectId: '1048',
+    material: '4,000 PSI Ready-Mix Concrete',
+    quantity: '8.5 yd³',
+    truck: 'Truck #04 • Mixer',
+    status: 'Loaded',
+  },
+  {
+    id: 'load-2',
+    projectId: '1049',
+    material: 'Ashlar-Slate Mats & Acrylic Sealer',
+    quantity: '12 Mats • 5 gal',
+    truck: 'Truck #07 • Stamping Rig',
+    status: 'Staged',
+  },
+  {
+    id: 'load-3',
+    projectId: '1050',
+    material: 'Polymer Patch & Joint Sealer',
+    quantity: '6 Bags • 2 Cases',
+    truck: 'Truck #11 • Dump & Plow',
+    status: 'Scheduled',
+  },
+];
+
 // Clean Data Model: Notification
 export const INITIAL_NOTIFICATIONS = [
   {

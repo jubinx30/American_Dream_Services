@@ -27,7 +27,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
-import { SERVICES } from '../data/mockData';
+import { SERVICES, GALLERY_ITEMS } from '../data/mockData';
 import { addDays, formatISODate, formatMonthDay } from '../utils/dates';
 import {
   Button,
@@ -1739,6 +1739,141 @@ export function CustomerProjectsScreen({
             );
           })
         )}
+      </div>
+    </div>
+  );
+}
+
+export function CustomerGalleryScreen({ onRequestSimilar }) {
+  const [filter, setFilter] = useState('All');
+  const categories = ['All', 'Driveway', 'Patio', 'Concrete Repair'];
+
+  const items =
+    filter === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((g) => g.category === filter);
+
+  return (
+    <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--bg-app)' }}>
+      <div className="app-header">
+        <span className="header-title">Quad Cities Gallery</span>
+        <StatusBadge tone="warning">Before &amp; After</StatusBadge>
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
+          gap: 8,
+          padding: '8px 16px',
+          background: 'var(--bg-card)',
+          borderBottom: '1px solid var(--border-light)',
+          overflowX: 'auto',
+          scrollbarWidth: 'none',
+          flexShrink: 0,
+        }}
+      >
+        {categories.map((cat) => {
+          const active = filter === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              style={{
+                minHeight: 34,
+                padding: '0 12px',
+                borderRadius: 'var(--radius-pill)',
+                border: 'none',
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                background: active ? 'var(--orange-500)' : 'var(--bg-subtle)',
+                color: active ? '#FFFFFF' : 'var(--text-secondary)',
+              }}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="screen-scroll" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {items.map((item) => (
+          <Card key={item.id} padding={14} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div style={{ position: 'relative' }}>
+                <img
+                  src={item.beforeImage}
+                  alt={`${item.title} before`}
+                  style={{ width: '100%', height: 96, borderRadius: 10, objectFit: 'cover', display: 'block' }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    bottom: 6,
+                    left: 6,
+                    background: 'rgba(14, 24, 38, 0.78)',
+                    color: '#FFFFFF',
+                    fontSize: 10,
+                    fontWeight: 700,
+                    padding: '2px 7px',
+                    borderRadius: 999,
+                  }}
+                >
+                  Before
+                </span>
+              </div>
+              <div style={{ position: 'relative' }}>
+                <img
+                  src={item.afterImage}
+                  alt={`${item.title} after`}
+                  style={{ width: '100%', height: 96, borderRadius: 10, objectFit: 'cover', display: 'block' }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    bottom: 6,
+                    left: 6,
+                    background: 'var(--success-700)',
+                    color: '#FFFFFF',
+                    fontSize: 10,
+                    fontWeight: 700,
+                    padding: '2px 7px',
+                    borderRadius: 999,
+                  }}
+                >
+                  After
+                </span>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+              <div>
+                <div style={{ fontSize: 'var(--text-base)', fontWeight: 700 }}>{item.title}</div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+                  {item.location} • {item.priceRange}
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 3, color: 'var(--orange-500)', fontSize: 'var(--text-xs)', fontWeight: 700 }}>
+                <Star size={13} fill="var(--orange-500)" />
+                <span>{item.rating}.0</span>
+              </div>
+            </div>
+
+            <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+              &ldquo;{item.review}&rdquo; — <strong>{item.reviewer}</strong>
+            </p>
+
+            <Button
+              variant="outline"
+              onClick={() => onRequestSimilar(item.serviceId)}
+            >
+              Request Similar
+              <ArrowRight size={15} />
+            </Button>
+          </Card>
+        ))}
       </div>
     </div>
   );

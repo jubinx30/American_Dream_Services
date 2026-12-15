@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Home,
   FolderKanban,
-  MessageSquare,
+  Images,
   User,
   MapPin,
   Users,
@@ -10,6 +10,8 @@ import {
   Map as MapIcon,
   BarChart3,
   Wrench,
+  FileText,
+  Truck,
   CheckCircle2,
 } from 'lucide-react';
 import {
@@ -29,6 +31,7 @@ import {
   NewRequestScreen,
   EstimateDetailsScreen,
   CustomerProjectsScreen,
+  CustomerGalleryScreen,
   NotificationsScreen,
 } from './screens/CustomerScreens';
 import {
@@ -37,6 +40,8 @@ import {
   JobDetailScreen,
   JobCompleteScreen,
   CrewsScreen,
+  CrewQuotesScreen,
+  DriverLoadsScreen,
 } from './screens/OperationsScreens';
 import {
   AdminOverviewScreen,
@@ -497,7 +502,7 @@ export function App() {
       return [
         { id: 'home', label: 'Home', icon: Home },
         { id: 'projects', label: 'Projects', icon: FolderKanban },
-        { id: 'messages', label: 'Messages', icon: MessageSquare },
+        { id: 'gallery', label: 'Gallery', icon: Images },
         { id: 'account', label: 'Account', icon: User },
       ];
     }
@@ -505,7 +510,7 @@ export function App() {
       return [
         { id: 'dispatch', label: 'Dispatch', icon: MapPin },
         { id: 'crews', label: 'Crews', icon: Users },
-        { id: 'messages', label: 'Messages', icon: MessageSquare },
+        { id: 'quotes', label: 'Quotes', icon: FileText },
         { id: 'account', label: 'Account', icon: User },
       ];
     }
@@ -520,7 +525,7 @@ export function App() {
     return [
       { id: 'tasks', label: 'Tasks', icon: ClipboardList },
       { id: 'map', label: 'Map', icon: MapIcon },
-      { id: 'messages', label: 'Messages', icon: MessageSquare },
+      { id: 'loads', label: 'Loads', icon: Truck },
       { id: 'account', label: 'Account', icon: User },
     ];
   };
@@ -567,9 +572,22 @@ export function App() {
           onSubmitReview={handleSubmitReview}
           onMessageContractor={(projId) => {
             setSelectedMessageProjectId(projId);
-            setSubScreen(null);
-            setTab('messages');
+            setSubScreen({ type: 'messages' });
           }}
+        />
+      );
+    }
+
+    if (subScreen?.type === 'messages') {
+      return (
+        <MessagesScreen
+          projects={projects}
+          selectedProjectId={selectedMessageProjectId}
+          onSelectProjectId={setSelectedMessageProjectId}
+          messages={messages}
+          currentUserId={currentUser.id}
+          onSendMessage={handleSendMessage}
+          onBack={() => setSubScreen(null)}
         />
       );
     }
@@ -744,15 +762,31 @@ export function App() {
       );
     }
 
-    if (tab === 'messages') {
+    if (tab === 'gallery') {
       return (
-        <MessagesScreen
+        <CustomerGalleryScreen
+          onRequestSimilar={(serviceId) =>
+            setSubScreen({ type: 'newRequest', serviceId })
+          }
+        />
+      );
+    }
+
+    if (tab === 'quotes') {
+      return (
+        <CrewQuotesScreen
           projects={projects}
-          selectedProjectId={selectedMessageProjectId}
-          onSelectProjectId={setSelectedMessageProjectId}
-          messages={messages}
-          currentUserId={currentUser.id}
-          onSendMessage={handleSendMessage}
+          estimates={estimates}
+          onOpenJob={(job) => setSubScreen({ type: 'jobDetail', jobId: job.id })}
+        />
+      );
+    }
+
+    if (tab === 'loads') {
+      return (
+        <DriverLoadsScreen
+          projects={projects}
+          onOpenJob={(job) => setSubScreen({ type: 'jobDetail', jobId: job.id })}
         />
       );
     }
@@ -762,6 +796,8 @@ export function App() {
         <AccountScreen
           user={currentUser}
           payments={payments}
+          messageCount={messages.length}
+          onOpenMessages={() => setSubScreen({ type: 'messages' })}
           darkMode={darkMode}
           onToggleDarkMode={() => setDarkMode((d) => !d)}
           onSignOut={() => {
